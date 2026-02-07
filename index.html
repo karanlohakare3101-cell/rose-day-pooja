@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Pooja ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ff758f,#ffb199);
+    font-family:'Inter',sans-serif;
+    overflow:hidden;
+}
+
+/* 🌹 Rose animation */
+.rose{
+    position:absolute;
+    top:-40px;
+    font-size:22px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* ---------- SCREEN 1 ---------- */
+.screen1{
+    position:fixed; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    z-index:5;
+}
+.box1{text-align:center;color:white;}
+.box1 h1{
+    font-family:'Playfair Display',serif;
+    font-size:2.6rem;
+    text-shadow:0 0 20px rgba(255,255,255,0.8);
+}
+.box1 button{
+    margin-top:25px;
+    padding:14px 44px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d6d;
+    font-size:1rem;
+    cursor:pointer;
+}
+
+/* ---------- VIDEO SCREEN ---------- */
+.screen2{
+    position:fixed; inset:0;
+    display:none;
+    background:black;
+}
+.videoFrame{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+}
+video{
+    width:100%;
+    max-height:100%;
+    object-fit:contain;
+}
+.videoBtn{
+    position:absolute;
+    bottom:40px; left:50%;
+    transform:translateX(-50%);
+    padding:14px 42px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d6d;
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    display:none;
+}
+
+/* ---------- FINAL SCREEN ---------- */
+.screen3{
+    position:fixed; inset:0;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle,#ff8fab,#ff4d6d);
+    z-index:10;
+    overflow:hidden;
+}
+
+/* ❤️ HEART SHAPE (FIXED & VISIBLE) */
+.heart{
+    position:absolute;
+    width:26px;
+    height:26px;
+    background:#ff2e63;
+    transform:rotate(45deg);
+    animation:float 9s linear infinite;
+    z-index:20;
+    box-shadow:0 0 15px rgba(255,46,99,0.7);
+}
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:26px;
+    height:26px;
+    background:#ff2e63;
+    border-radius:50%;
+}
+.heart::before{top:-13px; left:0;}
+.heart::after{left:-13px; top:0;}
+
+@keyframes float{
+    0%{transform:translateY(110vh) rotate(45deg); opacity:0;}
+    15%{opacity:1;}
+    100%{transform:translateY(-20vh) rotate(45deg); opacity:0;}
+}
+
+/* Final text */
+.finalText{
+    font-family:'Playfair Display',serif;
+    font-size:2.6rem;
+    color:white;
+    text-align:center;
+    text-shadow:
+      0 0 10px #fff,
+      0 0 30px #ff2e63,
+      0 0 60px #ff2e63;
+    animation:pop 2s ease forwards;
+}
+@keyframes pop{
+    0%{transform:scale(0.6); opacity:0;}
+    100%{transform:scale(1); opacity:1;}
+}
+.from{
+    margin-top:18px;
+    font-size:1.1rem;
+    opacity:0;
+    animation:fadeIn 2s ease forwards;
+    animation-delay:2s;
+}
+@keyframes fadeIn{
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen1" id="screen1">
+    <div class="box1">
+        <h1>I Love You ❤️</h1>
+        <button onclick="goVideo()">Click for Surprise</button>
+    </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen2" id="screen2">
+    <div class="videoFrame">
+        <video id="video" playsinline preload="auto">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <button class="videoBtn" id="pressBtn" onclick="showFinal()">Press Me</button>
+    </div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="screen3" id="screen3">
+    <div>
+        <div class="finalText">Happy Rose Day Pooja 🌹</div>
+        <div class="from">— From Karan ❤️</div>
+    </div>
+</div>
+
+<script>
+/* 🌹 Roses */
+function createRoses(n){
+    for(let i=0;i<n;i++){
+        let r=document.createElement("div");
+        r.className="rose";
+        r.innerHTML="🌹";
+        r.style.left=Math.random()*100+"vw";
+        r.style.animationDuration=(Math.random()*6+6)+"s";
+        document.body.appendChild(r);
+    }
+}
+createRoses(15);
+
+/* ❤️ Hearts (added inside final screen) */
+function createHearts(n){
+    const container = document.getElementById("screen3");
+    for(let i=0;i<n;i++){
+        let h=document.createElement("div");
+        h.className="heart";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(Math.random()*5+6)+"s";
+        container.appendChild(h);
+    }
+}
+
+/* Start video */
+function goVideo(){
+    screen1.style.display="none";
+    screen2.style.display="block";
+    video.currentTime=0;
+    video.play();
+    video.onended=()=>pressBtn.style.display="block";
+}
+
+/* Final screen */
+function showFinal(){
+    screen2.style.display="none";
+    screen3.style.display="flex";
+    createHearts(30);
+    createRoses(10);
+
+    setTimeout(()=>{
+        window.close();
+        window.location.href="about:blank";
+    },30000);
+}
+</script>
+
+</body>
+</html>
